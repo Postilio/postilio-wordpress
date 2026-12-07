@@ -6,6 +6,17 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- A sender domain with the status `partially_verified` (it sends; one DKIM record of its second selector is missing)
+  showed as "unknown: the key may not read domains". It now shows as verified to send, with what is missing; a status
+  the plug-in does not know yet is named as such instead of blaming the key's scope.
+
+### Security
+
+- Dependencies updated: `nyholm/psr7` 1.8.3, and among the development tools `symfony/filesystem` 7.4.25
+  (CVE-2026-135803).
+
 ## [0.1.0-alpha.3] - 2026-10-16
 
 ### Changed

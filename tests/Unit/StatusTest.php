@@ -32,6 +32,7 @@ final class StatusTest extends TestCase {
 			'verified'        => array( 200, sprintf( self::DOMAINS, sprintf( self::DOMAIN, 'mail.example.com', 'verified' ) ), 'accepted', 'verified' ),
 			'pending'         => array( 200, sprintf( self::DOMAINS, sprintf( self::DOMAIN, 'Mail.Example.com', 'pending' ) ), 'accepted', 'pending' ),
 			'failing'         => array( 200, sprintf( self::DOMAINS, sprintf( self::DOMAIN, 'mail.example.com', 'failing' ) ), 'accepted', 'failing' ),
+			'partially'       => array( 200, sprintf( self::DOMAINS, sprintf( self::DOMAIN, 'mail.example.com', 'partially_verified' ) ), 'accepted', 'partially_verified' ),
 			'another domain'  => array( 200, sprintf( self::DOMAINS, sprintf( self::DOMAIN, 'example.com', 'verified' ) ), 'accepted', 'not_found' ),
 			'no domains:read' => array( 403, '{"error":"insufficient_scope"}', 'accepted', 'unknown' ),
 			'revoked key'     => array( 401, '{"error":"invalid_api_key"}', 'rejected', 'unknown' ),
@@ -75,6 +76,26 @@ final class StatusTest extends TestCase {
 		self::assertNull( Status::read( false ) );
 		self::assertNull( Status::read( array( 'key' => 'accepted' ) ) );
 		self::assertNull( Status::read( array( 'checked_at' => '1' ) + $check ) );
+	}
+
+	public function test_domain_line_of_a_partially_verified_domain_says_it_sends(): void {
+		[ $ok, $text ] = Status::domain_line( 'partially_verified' );
+
+		self::assertTrue( $ok );
+		self::assertStringStartsWith( 'verified', $text );
+		self::assertStringNotContainsString( 'domains:read', $text );
+	}
+
+	public function test_domain_line_of_a_status_it_does_not_know_names_it_without_blaming_the_scope(): void {
+		[ $ok, $text ] = Status::domain_line( 'a_later_status' );
+
+		self::assertNull( $ok );
+		self::assertStringContainsString( 'a_later_status', $text );
+		self::assertStringNotContainsString( 'domains:read', $text );
+	}
+
+	public function test_domain_line_of_an_unknown_check_blames_the_scope(): void {
+		self::assertStringContainsString( 'domains:read', Status::domain_line( 'unknown' )[1] );
 	}
 
 	private function client( ResponseInterface $answer ): PostilioClient {

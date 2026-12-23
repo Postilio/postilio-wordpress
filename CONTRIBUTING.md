@@ -18,7 +18,7 @@ those prefixed names, in development as in the ZIP. Run `composer prefix` again 
 |---|---|
 | `vendor/bin/phpunit` | unit tests, with [Brain Monkey](https://giuseppe-mazzapica.gitbook.io/brain-monkey) for WordPress's functions and a fake PSR-18 client for the API |
 | `vendor/bin/phpcs` | the WordPress coding standards, the security sniffs included (escaping, nonces, sanitising); `vendor/bin/phpcbf` fixes what it can |
-| `vendor/bin/phpstan analyse --memory-limit=1G` | PHPStan at the highest level with the WordPress stubs, for PHP 8.2 to 8.5 |
+| `vendor/bin/phpstan analyse --memory-limit=1G` | PHPStan at the highest level with the WordPress stubs, for PHP 8.2 to 8.6 |
 | `./build.sh` | all three on the last commit, then the ZIP; see [RELEASING.md](RELEASING.md) |
 | `tests/integration/run.sh <php> <wordpress>` | the integration test, see below |
 

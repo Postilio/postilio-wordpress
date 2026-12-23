@@ -187,14 +187,7 @@ final class AdminPage {
 		if ( null !== $status['error'] ) {
 			$key_line .= ' ' . $status['error'];
 		}
-		$domains                     = array(
-			'verified'  => array( true, __( 'verified.', 'postilio-for-wordpress' ) ),
-			'pending'   => array( false, __( 'not verified yet: not all of its DNS records were found. Postilio refuses email from it until they are.', 'postilio-for-wordpress' ) ),
-			'failing'   => array( false, __( 'failing: a DNS record went missing. Postilio keeps sending for 72 hours, then refuses email from it until the record is back.', 'postilio-for-wordpress' ) ),
-			'not_found' => array( false, __( 'not a domain of this key\'s project. Postilio refuses email from it.', 'postilio-for-wordpress' ) ),
-			'unknown'   => array( null, __( 'unknown: the key may not read domains (scope domains:read). Send a test email to see whether Postilio takes it.', 'postilio-for-wordpress' ) ),
-		);
-		[ $domain_ok, $domain_text ] = $domains[ $status['domain'] ] ?? $domains['unknown'];
+		[ $domain_ok, $domain_text ] = Status::domain_line( $status['domain'] );
 
 		echo '<div class="card" style="max-width:none"><h2>' . esc_html__( 'Status', 'postilio-for-wordpress' ) . '</h2><ul>';
 		$this->status_item( $key_ok, __( 'API key', 'postilio-for-wordpress' ), $key_line );

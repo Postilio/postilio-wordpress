@@ -4,7 +4,7 @@ parameters:
   level: max
   phpVersion:
     min: 80200
-    max: 80599
+    max: 80699
   bootstrapFiles:
     - vendor-prefixed/autoload.php
   paths:

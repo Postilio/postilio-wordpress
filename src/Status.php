@@ -52,8 +52,8 @@ final class Status {
 	 * @param int            $now        The time of the check.
 	 *
 	 * @return array{checked_at: int, mode: string, key: string, domain: string, sender_domain: string, error: ?string}
-	 *         `key` is accepted, rejected or error; `domain` is verified, pending, failing, not_found or unknown (the key
-	 *         lacks domains:read).
+	 *         `key` is accepted, rejected or error; `domain` is the domain's status (verified, partially_verified, pending,
+	 *         failing, or one Postilio adds later), not_found, or unknown (the key lacks domains:read).
 	 */
 	public static function check( PostilioClient $client, string $key, string $from_email, int $now ): array {
 		$at     = strrpos( $from_email, '@' );
@@ -84,5 +84,26 @@ final class Status {
 		}
 
 		return $result;
+	}
+
+	/**
+	 * What the status line says about the sender's domain.
+	 *
+	 * @param string $domain The domain of a check: a status of Postilio's, not_found or unknown.
+	 *
+	 * @return array{?bool, string} Good, bad or unknown, and the text.
+	 */
+	public static function domain_line( string $domain ): array {
+		$lines = array(
+			'verified'           => array( true, __( 'verified.', 'postilio-for-wordpress' ) ),
+			'partially_verified' => array( true, __( 'verified to send. One DKIM record is still missing; add it, or Postilio cannot replace the domain\'s key later without your help.', 'postilio-for-wordpress' ) ),
+			'pending'            => array( false, __( 'not verified yet: not all of its DNS records were found. Postilio refuses email from it until they are.', 'postilio-for-wordpress' ) ),
+			'failing'            => array( false, __( 'failing: a DNS record went missing. Postilio keeps sending for 72 hours, then refuses email from it until the record is back.', 'postilio-for-wordpress' ) ),
+			'not_found'          => array( false, __( 'not a domain of this key\'s project. Postilio refuses email from it.', 'postilio-for-wordpress' ) ),
+			'unknown'            => array( null, __( 'unknown: the key may not read domains (scope domains:read). Send a test email to see whether Postilio takes it.', 'postilio-for-wordpress' ) ),
+		);
+
+		/* translators: %s: the domain's status as Postilio names it. */
+		return $lines[ $domain ] ?? array( null, sprintf( __( 'status %s, which this version of the plug-in does not know yet. Send a test email to see whether Postilio takes it.', 'postilio-for-wordpress' ), $domain ) );
 	}
 }

@@ -6,6 +6,25 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0-alpha.4] - 2026-12-23
+
+### Added
+
+- Tested on PHP 8.6 and WordPress 7.2.
+- The Dutch translation has the new texts about a sender domain.
+
+### Fixed
+
+- A sender domain with the status `partially_verified` (it sends; one DKIM record of its second selector is missing)
+  showed as "unknown: the key may not read domains". It now shows as verified to send, with what is missing; a status
+  the plug-in does not know yet is named as such instead of blaming the key's scope.
+
+### Security
+
+- Dependencies updated: `nyholm/psr7` 1.8.3, and among the development tools `symfony/cache` 7.4.27
+  (CVE-2026-149635, CVE-2026-149637), `symfony/filesystem` 7.4.27 (CVE-2026-135803), `composer/composer` 2.11.4
+  (GHSA-9hpw-685q-356f) and `colinodell/json5` 3.1.1 (GHSA-3xg7-cw94-2qmp). None of the development tools is in the ZIP.
+
 ## [0.1.0-alpha.3] - 2026-10-16
 
 ### Changed

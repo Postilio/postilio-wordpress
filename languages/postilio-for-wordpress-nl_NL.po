@@ -2,8 +2,10 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Postilio for WordPress 0.1.0-alpha.3\n"
+"Project-Id-Version: Postilio for WordPress 0.1.0-alpha.4\n"
 "Report-Msgid-Bugs-To: https://github.com/Postilio/postilio-wordpress/issues\n"
+"POT-Creation-Date: 2026-12-23T08:23:17+00:00\n"
+"PO-Revision-Date: 2026-12-23 09:25+0100\n"
 "Last-Translator: Postilio\n"
 "Language-Team: Dutch\n"
 "Language: nl_NL\n"
@@ -11,294 +13,270 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"POT-Creation-Date: 2026-10-08T16:23:45+00:00\n"
-"PO-Revision-Date: 2026-10-08 18:30+0200\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: postilio-for-wordpress\n"
 
 #. Plugin Name of the plugin
-#: postilio-for-wordpress.php
+#: postilio-for-wordpress.php:3
 msgid "Postilio for WordPress"
 msgstr "Postilio for WordPress"
 
 #. Plugin URI of the plugin
-#: postilio-for-wordpress.php
+#: postilio-for-wordpress.php:4
 msgid "https://github.com/Postilio/postilio-wordpress"
 msgstr "https://github.com/Postilio/postilio-wordpress"
 
 #. Description of the plugin
-#: postilio-for-wordpress.php
+#: postilio-for-wordpress.php:5
 msgid "Sends your site's email through Postilio, European transactional email, instead of the server's own mail function."
 msgstr "Verstuurt de e-mail van je site via Postilio, Europese transactionele e-mail, in plaats van met de eigen mailfunctie van de server."
 
 #. Author of the plugin
-#: postilio-for-wordpress.php
-#: src/AdminPage.php:48
+#: postilio-for-wordpress.php:9 src/AdminPage.php:48
 msgid "Postilio"
 msgstr "Postilio"
 
 #. Author URI of the plugin
-#: postilio-for-wordpress.php
+#: postilio-for-wordpress.php:10
 msgid "https://postilio.eu"
 msgstr "https://postilio.eu"
 
-#: src/AdminPage.php:67
-#: src/AdminPage.php:68
-#: src/AdminPage.php:199
+#: src/AdminPage.php:67 src/AdminPage.php:69 src/AdminPage.php:193
 msgid "API key"
 msgstr "API-sleutel"
 
-#: src/AdminPage.php:69
+#: src/AdminPage.php:70
 msgid "Sender"
 msgstr "Afzender"
 
-#: src/AdminPage.php:70
+#: src/AdminPage.php:71
 msgid "From address"
 msgstr "Afzenderadres"
 
-#: src/AdminPage.php:71
+#: src/AdminPage.php:72
 msgid "From name"
 msgstr "Afzendernaam"
 
-#: src/AdminPage.php:72
+#: src/AdminPage.php:73
 msgid "Force this sender"
 msgstr "Deze afzender afdwingen"
 
-#: src/AdminPage.php:92
+#: src/AdminPage.php:93
 msgid "Sending…"
 msgstr "Bezig met versturen…"
 
-#: src/AdminPage.php:93
+#: src/AdminPage.php:94
 msgid "The test email could not be sent: no answer from WordPress."
 msgstr "De testmail kon niet worden verstuurd: geen antwoord van WordPress."
 
-#: src/AdminPage.php:94
+#: src/AdminPage.php:95
 msgid "Message id"
 msgstr "Bericht-id"
 
-#: src/AdminPage.php:95
-#: src/AdminPage.php:198
+#: src/AdminPage.php:96 src/AdminPage.php:192
 msgid "Status"
 msgstr "Status"
 
-#: src/AdminPage.php:96
+#: src/AdminPage.php:97
 msgid "Events"
 msgstr "Gebeurtenissen"
 
-#: src/AdminPage.php:97
+#: src/AdminPage.php:98
 msgid "Suppressed, not sent"
 msgstr "Onderdrukt, niet verstuurd"
 
-#: src/AdminPage.php:98
+#: src/AdminPage.php:99
 msgid "Error code"
 msgstr "Foutcode"
 
-#: src/AdminPage.php:112
+#: src/AdminPage.php:113
 msgid "Postilio for WordPress has no API key yet, so WordPress still sends its email itself."
 msgstr "Postilio for WordPress heeft nog geen API-sleutel, dus WordPress verstuurt zijn e-mail nog zelf."
 
-#: src/AdminPage.php:114
+#: src/AdminPage.php:115
 msgid "Set it up"
 msgstr "Instellen"
 
-#: src/AdminPage.php:126
+#: src/AdminPage.php:127
 msgid "Settings"
 msgstr "Instellingen"
 
-#: src/AdminPage.php:145
+#: src/AdminPage.php:146
 msgid "Send a test email"
 msgstr "Testmail versturen"
 
-#: src/AdminPage.php:146
+#: src/AdminPage.php:147
 msgid "Sends a short email through wp_mail(), the way your site sends all its email, and shows what Postilio answered. With a live key it is delivered and counts as usage; with a test key nothing is delivered."
 msgstr "Verstuurt een korte e-mail via wp_mail(), zoals je site al zijn e-mail verstuurt, en toont wat Postilio antwoordde. Met een live-sleutel wordt hij bezorgd en telt hij als verbruik; met een testsleutel wordt niets bezorgd."
 
-#: src/AdminPage.php:147
+#: src/AdminPage.php:148
 msgid "Send to"
 msgstr "Versturen naar"
 
-#: src/AdminPage.php:149
+#: src/AdminPage.php:150
 msgid "Send test email"
 msgstr "Testmail versturen"
 
-#: src/AdminPage.php:159
+#: src/AdminPage.php:160
 msgid "No API key yet: WordPress sends its email itself, as before. Set a key below, or better, in wp-config.php."
 msgstr "Nog geen API-sleutel: WordPress verstuurt zijn e-mail zelf, zoals voorheen. Stel hieronder een sleutel in, of beter, in wp-config.php."
 
-#: src/AdminPage.php:164
+#: src/AdminPage.php:165
 msgid "The API key is not a Postilio API key (pk_live_… or pk_test_…). No email is sent until it is."
 msgstr "De API-sleutel is geen Postilio-API-sleutel (pk_live_… of pk_test_…). Er wordt geen e-mail verstuurd tot hij dat wel is."
 
-#: src/AdminPage.php:174
+#: src/AdminPage.php:175
 msgid "from wp-config.php"
 msgstr "uit wp-config.php"
 
-#: src/AdminPage.php:174
+#: src/AdminPage.php:175
 msgid "from these settings"
 msgstr "uit deze instellingen"
 
-#: src/AdminPage.php:175
+#: src/AdminPage.php:176
 msgid "test key: nothing is delivered"
 msgstr "testsleutel: er wordt niets bezorgd"
 
-#: src/AdminPage.php:175
+#: src/AdminPage.php:176
 msgid "live key"
 msgstr "live-sleutel"
 
 #. translators: 1: the masked key, 2: live or test key, 3: where the key comes from.
-#: src/AdminPage.php:178
+#: src/AdminPage.php:179
 #, php-format
 msgid "Accepted: %1$s, %2$s, %3$s."
 msgstr "Geaccepteerd: %1$s, %2$s, %3$s."
 
 #. translators: 1: the masked key.
-#: src/AdminPage.php:180
+#: src/AdminPage.php:181
 #, php-format
 msgid "Not accepted: Postilio does not know %1$s, or it was revoked."
 msgstr "Niet geaccepteerd: Postilio kent %1$s niet, of hij is ingetrokken."
 
 #. translators: 1: the masked key.
-#: src/AdminPage.php:182
+#: src/AdminPage.php:183
 #, php-format
 msgid "Could not be checked: %1$s."
 msgstr "Kon niet worden gecontroleerd: %1$s."
 
-#: src/AdminPage.php:190
-msgid "verified."
-msgstr "geverifieerd."
-
-#: src/AdminPage.php:191
-msgid "not verified yet: not all of its DNS records were found. Postilio refuses email from it until they are."
-msgstr "nog niet geverifieerd: niet al zijn DNS-records zijn gevonden. Postilio weigert e-mail vanaf dit domein tot dat wel zo is."
-
-#: src/AdminPage.php:192
-msgid "failing: a DNS record went missing. Postilio keeps sending for 72 hours, then refuses email from it until the record is back."
-msgstr "faalt: er is een DNS-record verdwenen. Postilio blijft 72 uur versturen en weigert daarna e-mail vanaf dit domein tot het record terug is."
-
-#: src/AdminPage.php:193
-msgid "not a domain of this key's project. Postilio refuses email from it."
-msgstr "geen domein van het project van deze sleutel. Postilio weigert e-mail vanaf dit domein."
-
 #: src/AdminPage.php:194
-msgid "unknown: the key may not read domains (scope domains:read). Send a test email to see whether Postilio takes it."
-msgstr "onbekend: de sleutel mag geen domeinen lezen (scope domains:read). Verstuur een testmail om te zien of Postilio het domein accepteert."
-
-#: src/AdminPage.php:200
 msgid "Sender domain"
 msgstr "Afzenderdomein"
 
 #. translators: %s: how long ago, such as "5 mins".
-#: src/AdminPage.php:203
+#: src/AdminPage.php:197
 #, php-format
 msgid "Checked %s ago."
 msgstr "%s geleden gecontroleerd."
 
-#: src/AdminPage.php:206
+#: src/AdminPage.php:200
 msgid "Check again"
 msgstr "Opnieuw controleren"
 
-#: src/AdminPage.php:219
+#: src/AdminPage.php:213
 msgid "Unknown"
 msgstr "Onbekend"
 
-#: src/AdminPage.php:219
+#: src/AdminPage.php:213
 msgid "OK"
 msgstr "OK"
 
-#: src/AdminPage.php:219
+#: src/AdminPage.php:213
 msgid "Problem"
 msgstr "Probleem"
 
-#: src/AdminPage.php:225
+#: src/AdminPage.php:219
 msgid "Create a key in the Postilio portal under Keys & SMTP, with the scope emails:send. Add emails:read to see a test email's delivery here, and domains:read to see the sender domain's status. Safest is the constant in wp-config.php, outside the database:"
 msgstr "Maak een sleutel aan in het Postilio-portaal onder Keys & SMTP, met de scope emails:send. Voeg emails:read toe om hier de bezorging van een testmail te zien, en domains:read voor de status van het afzenderdomein. Het veiligst is de constante in wp-config.php, buiten de database:"
 
 #. translators: %s: the masked key.
-#: src/AdminPage.php:234
+#: src/AdminPage.php:228
 #, php-format
 msgid "Set in wp-config.php (POSTILIO_API_KEY): %s"
 msgstr "Ingesteld in wp-config.php (POSTILIO_API_KEY): %s"
 
-#: src/AdminPage.php:241
+#: src/AdminPage.php:235
 msgid "Stored in the database, not autoloaded, and never shown again."
 msgstr "Wordt opgeslagen in de database, niet automatisch geladen en nooit meer getoond."
 
-#. translators: %s: the masked key.
-#: src/AdminPage.php:243
+#: src/AdminPage.php:237
 #, php-format
 msgid "A key is stored: %s. Enter a new one to replace it, or leave this empty to keep it."
 msgstr "Er is een sleutel opgeslagen: %s. Vul een nieuwe in om hem te vervangen, of laat dit leeg om hem te houden."
 
-#: src/AdminPage.php:246
+#: src/AdminPage.php:240
 msgid "Remove the stored key (WordPress then sends its email itself again)"
 msgstr "De opgeslagen sleutel verwijderen (WordPress verstuurt zijn e-mail dan weer zelf)"
 
-#: src/AdminPage.php:252
+#: src/AdminPage.php:246
 msgid "Postilio sends only from an address on a domain you verified in the key's project. WordPress sends as wordpress@ and your site's domain by default, which Postilio would refuse."
 msgstr "Postilio verstuurt alleen vanaf een adres op een domein dat je in het project van de sleutel hebt geverifieerd. WordPress verstuurt standaard als wordpress@ met het domein van je site, en dat zou Postilio weigeren."
 
-#: src/AdminPage.php:259
+#: src/AdminPage.php:253
 msgid "Such as no-reply@mail.example.com."
 msgstr "Bijvoorbeeld no-reply@mail.example.com."
 
-#: src/AdminPage.php:266
+#: src/AdminPage.php:260
 msgid "Without @ or a comma; Postilio does not take them in a name."
 msgstr "Zonder @ of komma; die accepteert Postilio niet in een naam."
 
-#: src/AdminPage.php:273
+#: src/AdminPage.php:267
 msgid "Send every email from this address and name"
 msgstr "Elke e-mail vanaf dit adres en met deze naam versturen"
 
-#: src/AdminPage.php:274
+#: src/AdminPage.php:268
 msgid "On by default. Off: a From header of the plug-in that sends, and the wp_mail_from and wp_mail_from_name filters, choose the sender, as in WordPress itself; Postilio still refuses a sender outside your verified domains."
 msgstr "Standaard aan. Uit: een From-header van de plug-in die verstuurt en de filters wp_mail_from en wp_mail_from_name kiezen de afzender, zoals in WordPress zelf; Postilio weigert nog steeds een afzender buiten je geverifieerde domeinen."
 
-#: src/AdminPage.php:281
+#: src/AdminPage.php:275
 msgid "You may not do this."
 msgstr "Je mag dit niet doen."
 
-#: src/AdminPage.php:303
+#: src/AdminPage.php:297
 msgid "You may not send a test email."
 msgstr "Je mag geen testmail versturen."
 
-#: src/AdminPage.php:307
+#: src/AdminPage.php:301
 msgid "Enter a valid email address."
 msgstr "Vul een geldig e-mailadres in."
 
-#: src/AdminPage.php:312
+#: src/AdminPage.php:306
 msgid "Set an API key first."
 msgstr "Stel eerst een API-sleutel in."
 
 #. translators: %s: the site's name.
-#: src/AdminPage.php:316
+#: src/AdminPage.php:310
 #, php-format
 msgid "Test email from %s"
 msgstr "Testmail van %s"
 
 #. translators: %s: the site's address.
-#: src/AdminPage.php:318
+#: src/AdminPage.php:312
 #, php-format
 msgid ""
 "This is a test email from Postilio for WordPress on %s.\n"
 "\n"
 "If you can read this, your site sends its email through Postilio."
-msgstr "Dit is een testmail van Postilio for WordPress op %s.\n\nAls je dit kunt lezen, verstuurt je site zijn e-mail via Postilio."
+msgstr ""
+"Dit is een testmail van Postilio for WordPress op %s.\n"
+"\n"
+"Als je dit kunt lezen, verstuurt je site zijn e-mail via Postilio."
 
-#: src/AdminPage.php:325
+#: src/AdminPage.php:319
 msgid "Another plug-in stopped the email before Postilio could send it."
 msgstr "Een andere plug-in hield de e-mail tegen voordat Postilio hem kon versturen."
 
 #. translators: %s: the recipient.
-#: src/AdminPage.php:333
+#: src/AdminPage.php:327
 #, php-format
 msgid "Postilio accepted the email for %s."
 msgstr "Postilio heeft de e-mail voor %s geaccepteerd."
 
-#: src/AdminPage.php:354
+#: src/AdminPage.php:348
 msgid "This is the status right after sending; later events show in the Postilio portal."
 msgstr "Dit is de status direct na het versturen; latere gebeurtenissen staan in het Postilio-portaal."
 
-#: src/AdminPage.php:356
+#: src/AdminPage.php:350
 msgid "Give the key the scope emails:read to see the delivery here, or look it up in the Postilio portal."
 msgstr "Geef de sleutel de scope emails:read om de bezorging hier te zien, of zoek hem op in het Postilio-portaal."
 
@@ -309,3 +287,33 @@ msgstr "Dat is geen Postilio-API-sleutel: die begint met pk_live_ of pk_test_ en
 #: src/Settings.php:117
 msgid "The sender address is not a valid email address. The address you had is kept."
 msgstr "Het afzenderadres is geen geldig e-mailadres. Het adres dat je had, blijft staan."
+
+#: src/Status.php:98
+msgid "verified."
+msgstr "geverifieerd."
+
+#: src/Status.php:99
+msgid "verified to send. One DKIM record is still missing; add it, or Postilio cannot replace the domain's key later without your help."
+msgstr "geverifieerd om te versturen. Er ontbreekt nog één DKIM-record; voeg het toe, anders kan Postilio de sleutel van het domein later niet zonder jouw hulp vervangen."
+
+#: src/Status.php:100
+msgid "not verified yet: not all of its DNS records were found. Postilio refuses email from it until they are."
+msgstr "nog niet geverifieerd: niet al zijn DNS-records zijn gevonden. Postilio weigert e-mail vanaf dit domein tot dat wel zo is."
+
+#: src/Status.php:101
+msgid "failing: a DNS record went missing. Postilio keeps sending for 72 hours, then refuses email from it until the record is back."
+msgstr "faalt: er is een DNS-record verdwenen. Postilio blijft 72 uur versturen en weigert daarna e-mail vanaf dit domein tot het record terug is."
+
+#: src/Status.php:102
+msgid "not a domain of this key's project. Postilio refuses email from it."
+msgstr "geen domein van het project van deze sleutel. Postilio weigert e-mail vanaf dit domein."
+
+#: src/Status.php:103
+msgid "unknown: the key may not read domains (scope domains:read). Send a test email to see whether Postilio takes it."
+msgstr "onbekend: de sleutel mag geen domeinen lezen (scope domains:read). Verstuur een testmail om te zien of Postilio het domein accepteert."
+
+#. translators: %s: the domain's status as Postilio names it.
+#: src/Status.php:107
+#, php-format
+msgid "status %s, which this version of the plug-in does not know yet. Send a test email to see whether Postilio takes it."
+msgstr "status %s, die deze versie van de plug-in nog niet kent. Verstuur een testmail om te zien of Postilio het domein accepteert."

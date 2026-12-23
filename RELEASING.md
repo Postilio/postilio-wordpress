@@ -97,7 +97,7 @@ Two workflows in `.github/workflows`:
 
 | Workflow | When | Jobs |
 |---|---|---|
-| `build` | every pull request and push to `main` | `build` (matrix PHP 8.2, 8.3, 8.4, 8.5): `./build.sh`, so composer, phpcs, phpstan, phpunit, the ZIP and its checks; the ZIP of PHP 8.4 as an artifact. `integration` (PHP 8.2 + WordPress 6.4, PHP 8.5 + latest, the oldest and the newest the plug-in supports): `tests/integration/run.sh <php> <wordpress>`, wp-env on the runner's docker |
+| `build` | every pull request and push to `main` | `build` (matrix PHP 8.2, 8.3, 8.4, 8.5, 8.6): `./build.sh`, so composer, phpcs, phpstan, phpunit, the ZIP and its checks; the ZIP of PHP 8.4 as an artifact. `integration` (PHP 8.2 + WordPress 6.4, PHP 8.5 + latest, the oldest and the newest the plug-in supports): `tests/integration/run.sh <php> <wordpress>`, wp-env on the runner's docker |
 | `release` | a pushed tag `v*` | see step 7 above; the only job with write access (`contents: write`), and it needs no secret beyond the default `GITHUB_TOKEN` |
 
 GitHub Actions minutes cost money, so the integration matrix stays at two pairs and mutation testing stays local.
